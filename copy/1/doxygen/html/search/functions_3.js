@@ -1,0 +1,6 @@
+var searchData=
+[
+  ['resource_0',['resource',['../classRes_1_1Resource.html#ae4ad1ae7f59a66d3ea604b664d3e5505',1,'Res::Resource::Resource()=default'],['../classRes_1_1Resource.html#a225f2098294168afa3267212def8519b',1,'Res::Resource::Resource(const std::string &amp;newName, double newDem, double newProd, double newPrice)'],['../classRes_1_1Resource.html#a3700f67b21222c0bd1645b873e1d5166',1,'Res::Resource::Resource(std::string &amp;&amp;newName, double newDem, double newProd, double newPrice)'],['../classRes_1_1Resource.html#a10d328cb80000d2eb723bbad2d3236fa',1,'Res::Resource::Resource(const std::string &amp;newName, double newPrice)'],['../classRes_1_1Resource.html#a51c7f4c18b20dba8470e1e7bc6019b1b',1,'Res::Resource::Resource(std::string &amp;&amp;newName, double newPrice)']]],
+  ['resrename_1',['resRename',['../classTable_1_1ResTable.html#a012c8a8dfd8cdacab806d08b95d3ed11',1,'Table::ResTable']]],
+  ['restable_2',['restable',['../classTable_1_1ResTable.html#a81481bda4c9b915861cc12b011334ea9',1,'Table::ResTable::ResTable()=default'],['../classTable_1_1ResTable.html#a690cb782fe4da34bb959faaf775a6931',1,'Table::ResTable::ResTable(const std::vector&lt; Res::Resource &gt; &amp;newResources, uint newCap)']]]
+];

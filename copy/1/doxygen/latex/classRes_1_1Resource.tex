@@ -1,0 +1,476 @@
+\doxysection{Res\+::Resource Class Reference}
+\hypertarget{classRes_1_1Resource}{}\label{classRes_1_1Resource}\index{Res::Resource@{Res::Resource}}
+
+
+класс представляет ресурс с названием, производством/потреблением и ценой за него, поскольку поля представлены или базовыми типами или типами со своими конструкторами, то соблюдается правило 0.  
+
+
+
+
+{\ttfamily \#include $<$res.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classRes_1_1Resource_ae4ad1ae7f59a66d3ea604b664d3e5505}\label{classRes_1_1Resource_ae4ad1ae7f59a66d3ea604b664d3e5505} 
+{\bfseries Resource} ()=default
+\begin{DoxyCompactList}\small\item\em конструктор по умолчанию, инициализирует название пустой строкой, а потребление, производство и цену -\/ нулями \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource_a225f2098294168afa3267212def8519b}{Resource}} (const std\+::string \&new\+Name, double new\+Dem, double new\+Prod, double new\+Price)
+\begin{DoxyCompactList}\small\item\em создает экземпляр класса (конструктор) иницилизируя название(копирует строку -\/ для lvalue объектов), потребление, производство и цену ресурса передаваемыми значениями для этих полей, при этом \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource_a3700f67b21222c0bd1645b873e1d5166}{Resource}} (std\+::string \&\&new\+Name, double new\+Dem, double new\+Prod, double new\+Price)
+\begin{DoxyCompactList}\small\item\em создает экземпляр класса (конструктор) иницилизируя название(перемещает строку -\/ для rvalue объектов), потребление, производство и цену ресурса передаваемыми значениями для этих полей, при этом \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource_a10d328cb80000d2eb723bbad2d3236fa}{Resource}} (const std\+::string \&new\+Name, double new\+Price)
+\begin{DoxyCompactList}\small\item\em создает экземпляр класса (конструктор) иницилизируя название(копирует строку -\/ для lvalue объектов) и цену ресурса передаваемыми значениями для этих полей, при этом производство и потребление ресурса инициализируется значениями по умолчанию, то есть нулями \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource_a51c7f4c18b20dba8470e1e7bc6019b1b}{Resource}} (std\+::string \&\&new\+Name, double new\+Price)
+\begin{DoxyCompactList}\small\item\em создает экземпляр класса (конструктор) иницилизируя название(перемещает строку -\/ для rvalue объектов) и цену ресурса передаваемыми значениями для этих полей, при этом производство и потребление ресурса инициализируется значениями по умолчанию, то есть нулями \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classRes_1_1Resource_a6939c37c78313b72c458a9ea79e1d4bc}{get\+Name}} () const noexcept
+\begin{DoxyCompactList}\small\item\em получить название ресурса \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classRes_1_1Resource_a0ffbe77e6f73000e5d5948af2c014c1e}{get\+Dem}} () const noexcept
+\begin{DoxyCompactList}\small\item\em получить значение потребления ресурса \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classRes_1_1Resource_a28b869ca634c9f8692b26091e33c92cc}{get\+Prod}} () const noexcept
+\begin{DoxyCompactList}\small\item\em получить занчение производства ресурса \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classRes_1_1Resource_a84a96080d5b7f496f4fd8a191b9f6224}{get\+Price}} () const noexcept
+\begin{DoxyCompactList}\small\item\em получить цену ресурса \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRes_1_1Resource_a1daa6ce8be727c0039cb29e9c728a75f}{set\+Name}} (const std\+::string \&new\+Name)
+\begin{DoxyCompactList}\small\item\em изменить текущее название ресурса(копирует переданную строку -\/ для lvalue объектов) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRes_1_1Resource_a45e46737cf4358766236f017e7e2240d}{set\+Name}} (std\+::string \&\&new\+Name)
+\begin{DoxyCompactList}\small\item\em изменить текущее название ресурса(перемещает переданную строку -\/ для rvalue объектов) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRes_1_1Resource_a80dd24b7c0b5cd2f5a7b5f1c851911a8}{set\+Dem}} (double new\+Dem)
+\begin{DoxyCompactList}\small\item\em изменить текущее значение потребление ресурса \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRes_1_1Resource_ac39e8c828b42a0530a860de6990ad3e9}{set\+Prod}} (double new\+Prod)
+\begin{DoxyCompactList}\small\item\em изменить текущее значение производства ресурса \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRes_1_1Resource_ac05f63d7f6283e25d90eaa50328bb852}{set\+Price}} (double new\+Price)
+\begin{DoxyCompactList}\small\item\em изменить текущее значение цены ресурса \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource}{Resource}} \mbox{\hyperlink{classRes_1_1Resource_a80ffa918cb97e16d6009b86f3e488f5f}{operator+}} (const \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&o) const
+\begin{DoxyCompactList}\small\item\em объединить два одинаковых ресурса, при этом потребление и производство складываются, а цена выбирается наименьшая, при этом имя остается прежним (так как ресурсы одинаковые) \end{DoxyCompactList}\item 
+std\+::strong\+\_\+ordering \mbox{\hyperlink{classRes_1_1Resource_ae20ce12e48ad47b608310e4871f797b2}{operator$<$=$>$}} (const \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&o) const noexcept
+\begin{DoxyCompactList}\small\item\em сравнить два ресурса по названию, лексикографически, то есть по символам в названии и их порядке следования в таблице символов \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource}{Resource}} \& \mbox{\hyperlink{classRes_1_1Resource_a57913f1099c287179e92e38a1772a80d}{operator\texorpdfstring{$\ast$}{*}=}} (uint amount)
+\begin{DoxyCompactList}\small\item\em увеличить оборот ресурса (производства и потребления) в заданное количество раз \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource}{Resource}} \mbox{\hyperlink{classRes_1_1Resource_ae39820476cbfc35cd86bffed1fa0cdfe}{operator\texorpdfstring{$\ast$}{*}}} (uint amount) const
+\begin{DoxyCompactList}\small\item\em увеличить оборот ресурса (производства и потребления) в заданное количество раз \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classRes_1_1Resource_a8bf92dfc27db34b74fb2ecd7feb227a0}{get\+Week\+Profit}} () const noexcept
+\begin{DoxyCompactList}\small\item\em считать общую недельную прибыль ресурса, при этом прибыль может быть отрицательной, в случае если общее производство ресурса за неделю меньше общего потребления ресурса за неделю \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{classRes_1_1Resource_a24b6ec05e364c23c93d92163e59cd675}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&res)
+\begin{DoxyCompactList}\small\item\em вывести в выходной поток экземпляр ресурса, при этом выводит в порядке\+: название, потребление, производство, цена \end{DoxyCompactList}\item 
+std\+::istream \& \mbox{\hyperlink{classRes_1_1Resource_a8f5eb631979c0298db657428da0e5e6d}{operator$>$$>$}} (std\+::istream \&in, \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&res)
+\begin{DoxyCompactList}\small\item\em присвоить поля экземпляру ресурса с помощью ввода из входного потока, ввод происходит в порядке\+: название, потребление, производство, цена если ввод неккоректен то входной поток устанавливается в некорректное состояние \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+класс представляет ресурс с названием, производством/потреблением и ценой за него, поскольку поля представлены или базовыми типами или типами со своими конструкторами, то соблюдается правило 0. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classRes_1_1Resource_a225f2098294168afa3267212def8519b}\label{classRes_1_1Resource_a225f2098294168afa3267212def8519b} 
+\index{Res::Resource@{Res::Resource}!Resource@{Resource}}
+\index{Resource@{Resource}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{Resource()}{Resource()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily Res\+::\+Resource\+::\+Resource (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{new\+Name,  }\item[{double}]{new\+Dem,  }\item[{double}]{new\+Prod,  }\item[{double}]{new\+Price }\end{DoxyParamCaption})}
+
+
+
+создает экземпляр класса (конструктор) иницилизируя название(копирует строку -\/ для lvalue объектов), потребление, производство и цену ресурса передаваемыми значениями для этих полей, при этом 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Name} & -\/ название создаваемого ресурса \\
+\hline
+{\em new\+Dem} & -\/ потребление создаваемого ресурса \\
+\hline
+{\em new\+Prod} & -\/ производство создаваемого ресурса \\
+\hline
+{\em new\+Price} & -\/ цена создаваемого ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если какой-\/то из параметров является неккоректным(цена/производство/потребление являются не конечными или отрицательными числами или имя пустое) \\
+\hline
+{\em std\+::bad\+\_\+alloc} & в случае неудачного выделения памяти для копирования названия \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_a3700f67b21222c0bd1645b873e1d5166}\label{classRes_1_1Resource_a3700f67b21222c0bd1645b873e1d5166} 
+\index{Res::Resource@{Res::Resource}!Resource@{Resource}}
+\index{Resource@{Resource}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{Resource()}{Resource()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily Res\+::\+Resource\+::\+Resource (\begin{DoxyParamCaption}\item[{std\+::string \&\&}]{new\+Name,  }\item[{double}]{new\+Dem,  }\item[{double}]{new\+Prod,  }\item[{double}]{new\+Price }\end{DoxyParamCaption})}
+
+
+
+создает экземпляр класса (конструктор) иницилизируя название(перемещает строку -\/ для rvalue объектов), потребление, производство и цену ресурса передаваемыми значениями для этих полей, при этом 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Name} & -\/ название создаваемого ресурса \\
+\hline
+{\em new\+Dem} & -\/ потребление создаваемого ресурса \\
+\hline
+{\em new\+Prod} & -\/ производство создаваемого ресурса \\
+\hline
+{\em new\+Price} & -\/ цена создаваемого ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если какой-\/то из параметров является неккоректным(цена/производство/потребление являются не конечными или отрицательными числами или имя пустое) \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_a10d328cb80000d2eb723bbad2d3236fa}\label{classRes_1_1Resource_a10d328cb80000d2eb723bbad2d3236fa} 
+\index{Res::Resource@{Res::Resource}!Resource@{Resource}}
+\index{Resource@{Resource}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{Resource()}{Resource()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily Res\+::\+Resource\+::\+Resource (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{new\+Name,  }\item[{double}]{new\+Price }\end{DoxyParamCaption})}
+
+
+
+создает экземпляр класса (конструктор) иницилизируя название(копирует строку -\/ для lvalue объектов) и цену ресурса передаваемыми значениями для этих полей, при этом производство и потребление ресурса инициализируется значениями по умолчанию, то есть нулями 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Name} & -\/ название создаваемого ресурса \\
+\hline
+{\em new\+Price} & -\/ цена создаваемого ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & \\
+\hline
+{\em std\+::bad\+\_\+alloc} & в случае неудачного выделения памяти для копирования названия \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_a51c7f4c18b20dba8470e1e7bc6019b1b}\label{classRes_1_1Resource_a51c7f4c18b20dba8470e1e7bc6019b1b} 
+\index{Res::Resource@{Res::Resource}!Resource@{Resource}}
+\index{Resource@{Resource}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{Resource()}{Resource()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily Res\+::\+Resource\+::\+Resource (\begin{DoxyParamCaption}\item[{std\+::string \&\&}]{new\+Name,  }\item[{double}]{new\+Price }\end{DoxyParamCaption})}
+
+
+
+создает экземпляр класса (конструктор) иницилизируя название(перемещает строку -\/ для rvalue объектов) и цену ресурса передаваемыми значениями для этих полей, при этом производство и потребление ресурса инициализируется значениями по умолчанию, то есть нулями 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Name} & -\/ название создаваемого ресурса \\
+\hline
+{\em new\+Price} & -\/ цена создаваемого ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & \\
+\hline
+\end{DoxyExceptions}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRes_1_1Resource_a0ffbe77e6f73000e5d5948af2c014c1e}\label{classRes_1_1Resource_a0ffbe77e6f73000e5d5948af2c014c1e} 
+\index{Res::Resource@{Res::Resource}!getDem@{getDem}}
+\index{getDem@{getDem}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{getDem()}{getDem()}}
+{\footnotesize\ttfamily double Res\+::\+Resource\+::get\+Dem (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+получить значение потребления ресурса 
+
+\begin{DoxyReturn}{Returns}
+потребление ресурса 
+\end{DoxyReturn}
+\Hypertarget{classRes_1_1Resource_a6939c37c78313b72c458a9ea79e1d4bc}\label{classRes_1_1Resource_a6939c37c78313b72c458a9ea79e1d4bc} 
+\index{Res::Resource@{Res::Resource}!getName@{getName}}
+\index{getName@{getName}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily const std\+::string \& Res\+::\+Resource\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+получить название ресурса 
+
+\begin{DoxyReturn}{Returns}
+название ресурса 
+\end{DoxyReturn}
+\Hypertarget{classRes_1_1Resource_a84a96080d5b7f496f4fd8a191b9f6224}\label{classRes_1_1Resource_a84a96080d5b7f496f4fd8a191b9f6224} 
+\index{Res::Resource@{Res::Resource}!getPrice@{getPrice}}
+\index{getPrice@{getPrice}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{getPrice()}{getPrice()}}
+{\footnotesize\ttfamily double Res\+::\+Resource\+::get\+Price (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+получить цену ресурса 
+
+\begin{DoxyReturn}{Returns}
+цена ресурса 
+\end{DoxyReturn}
+\Hypertarget{classRes_1_1Resource_a28b869ca634c9f8692b26091e33c92cc}\label{classRes_1_1Resource_a28b869ca634c9f8692b26091e33c92cc} 
+\index{Res::Resource@{Res::Resource}!getProd@{getProd}}
+\index{getProd@{getProd}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{getProd()}{getProd()}}
+{\footnotesize\ttfamily double Res\+::\+Resource\+::get\+Prod (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+получить занчение производства ресурса 
+
+\begin{DoxyReturn}{Returns}
+производство ресурса 
+\end{DoxyReturn}
+\Hypertarget{classRes_1_1Resource_a8bf92dfc27db34b74fb2ecd7feb227a0}\label{classRes_1_1Resource_a8bf92dfc27db34b74fb2ecd7feb227a0} 
+\index{Res::Resource@{Res::Resource}!getWeekProfit@{getWeekProfit}}
+\index{getWeekProfit@{getWeekProfit}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{getWeekProfit()}{getWeekProfit()}}
+{\footnotesize\ttfamily double Res\+::\+Resource\+::get\+Week\+Profit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+считать общую недельную прибыль ресурса, при этом прибыль может быть отрицательной, в случае если общее производство ресурса за неделю меньше общего потребления ресурса за неделю 
+
+\begin{DoxyReturn}{Returns}
+недельная прибыль 
+\end{DoxyReturn}
+\Hypertarget{classRes_1_1Resource_ae39820476cbfc35cd86bffed1fa0cdfe}\label{classRes_1_1Resource_ae39820476cbfc35cd86bffed1fa0cdfe} 
+\index{Res::Resource@{Res::Resource}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRes_1_1Resource}{Resource}} Res\+::\+Resource\+::operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{uint}]{amount }\end{DoxyParamCaption}) const}
+
+
+
+увеличить оборот ресурса (производства и потребления) в заданное количество раз 
+
+
+\begin{DoxyParams}{Parameters}
+{\em amount} & -\/ значение, в которое увеличивается оборот ресурса \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+новый ресурс с новыми показателями оборото ресурса 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если amount == 0, так как в таком случае не происходит увеличение ресурса, а его зануление \\
+\hline
+{\em std\+::bad\+\_\+alloc} & если произошла ошибка при выделении памяти под новый ресурс \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_a57913f1099c287179e92e38a1772a80d}\label{classRes_1_1Resource_a57913f1099c287179e92e38a1772a80d} 
+\index{Res::Resource@{Res::Resource}!operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}}
+\index{operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}=()}{operator*=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \& Res\+::\+Resource\+::operator\texorpdfstring{$\ast$}{*}= (\begin{DoxyParamCaption}\item[{uint}]{amount }\end{DoxyParamCaption})}
+
+
+
+увеличить оборот ресурса (производства и потребления) в заданное количество раз 
+
+
+\begin{DoxyParams}{Parameters}
+{\em amount} & -\/ значение, в которое увеличивается оборот ресурса \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+тот же ресурс с новыми показателями оборота ресурса 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если amount == 0,\\
+\hline
+\end{DoxyExceptions}
+так как в таком случае не происходит увеличение ресурса, а его зануление \Hypertarget{classRes_1_1Resource_a80ffa918cb97e16d6009b86f3e488f5f}\label{classRes_1_1Resource_a80ffa918cb97e16d6009b86f3e488f5f} 
+\index{Res::Resource@{Res::Resource}!operator+@{operator+}}
+\index{operator+@{operator+}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRes_1_1Resource}{Resource}} Res\+::\+Resource\+::operator+ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&}]{o }\end{DoxyParamCaption}) const}
+
+
+
+объединить два одинаковых ресурса, при этом потребление и производство складываются, а цена выбирается наименьшая, при этом имя остается прежним (так как ресурсы одинаковые) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & -\/ ресурс, с которым происходит объединение \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+новый созданный ресурс 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & в случае если имена ресурсов отличаются, то есть передаются не оинаковые ресурсы или получились некорректные значения для парметров ресурса\\
+\hline
+{\em std\+::bad\+\_\+alloc} & если произошла ошибка при выделении памяти для нового ресурса \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_ae20ce12e48ad47b608310e4871f797b2}\label{classRes_1_1Resource_ae20ce12e48ad47b608310e4871f797b2} 
+\index{Res::Resource@{Res::Resource}!operator$<$=$>$@{operator$<$=$>$}}
+\index{operator$<$=$>$@{operator$<$=$>$}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{operator$<$=$>$()}{operator<=>()}}
+{\footnotesize\ttfamily std\+::strong\+\_\+ordering Res\+::\+Resource\+::operator$<$=$>$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&}]{o }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+сравнить два ресурса по названию, лексикографически, то есть по символам в названии и их порядке следования в таблице символов 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & -\/ сравниваемый ресурс \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+объект категории значения, который определяет являются ли названия одинаковыми, или одно из них больше/меньше 
+\end{DoxyReturn}
+\Hypertarget{classRes_1_1Resource_a80dd24b7c0b5cd2f5a7b5f1c851911a8}\label{classRes_1_1Resource_a80dd24b7c0b5cd2f5a7b5f1c851911a8} 
+\index{Res::Resource@{Res::Resource}!setDem@{setDem}}
+\index{setDem@{setDem}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{setDem()}{setDem()}}
+{\footnotesize\ttfamily void Res\+::\+Resource\+::set\+Dem (\begin{DoxyParamCaption}\item[{double}]{new\+Dem }\end{DoxyParamCaption})}
+
+
+
+изменить текущее значение потребление ресурса 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Dem} & -\/ новое значение потребления ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если передается значение для потребления ресурса \texorpdfstring{$<$}{<} 0 или new\+Dem не является конечным (то есть NaN или Inf) \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_a1daa6ce8be727c0039cb29e9c728a75f}\label{classRes_1_1Resource_a1daa6ce8be727c0039cb29e9c728a75f} 
+\index{Res::Resource@{Res::Resource}!setName@{setName}}
+\index{setName@{setName}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{setName()}{setName()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Res\+::\+Resource\+::set\+Name (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{new\+Name }\end{DoxyParamCaption})}
+
+
+
+изменить текущее название ресурса(копирует переданную строку -\/ для lvalue объектов) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Name} & -\/ новое название ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если передается пустая строка в качестве нового названия \\
+\hline
+{\em std\+::bad\+\_\+alloc} & в случае неудачного выделения памяти для копирования названия \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_a45e46737cf4358766236f017e7e2240d}\label{classRes_1_1Resource_a45e46737cf4358766236f017e7e2240d} 
+\index{Res::Resource@{Res::Resource}!setName@{setName}}
+\index{setName@{setName}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{setName()}{setName()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Res\+::\+Resource\+::set\+Name (\begin{DoxyParamCaption}\item[{std\+::string \&\&}]{new\+Name }\end{DoxyParamCaption})}
+
+
+
+изменить текущее название ресурса(перемещает переданную строку -\/ для rvalue объектов) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Name} & -\/ новое название ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если передается пустая строка в качестве нового названия \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_ac05f63d7f6283e25d90eaa50328bb852}\label{classRes_1_1Resource_ac05f63d7f6283e25d90eaa50328bb852} 
+\index{Res::Resource@{Res::Resource}!setPrice@{setPrice}}
+\index{setPrice@{setPrice}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{setPrice()}{setPrice()}}
+{\footnotesize\ttfamily void Res\+::\+Resource\+::set\+Price (\begin{DoxyParamCaption}\item[{double}]{new\+Price }\end{DoxyParamCaption})}
+
+
+
+изменить текущее значение цены ресурса 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Price} & -\/ новое значение цены ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если передается значение для цены \texorpdfstring{$<$}{<} 0 или new\+Price не является конечным (то есть NaN или Inf) \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classRes_1_1Resource_ac39e8c828b42a0530a860de6990ad3e9}\label{classRes_1_1Resource_ac39e8c828b42a0530a860de6990ad3e9} 
+\index{Res::Resource@{Res::Resource}!setProd@{setProd}}
+\index{setProd@{setProd}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{setProd()}{setProd()}}
+{\footnotesize\ttfamily void Res\+::\+Resource\+::set\+Prod (\begin{DoxyParamCaption}\item[{double}]{new\+Prod }\end{DoxyParamCaption})}
+
+
+
+изменить текущее значение производства ресурса 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Prod} & -\/ новое значение производства ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::invalid\+\_\+argument} & если передается значение для производства ресурса \texorpdfstring{$<$}{<} 0 или new\+Prod не является конечным (то есть NaN или Inf) \\
+\hline
+\end{DoxyExceptions}
+
+
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{classRes_1_1Resource_a24b6ec05e364c23c93d92163e59cd675}\label{classRes_1_1Resource_a24b6ec05e364c23c93d92163e59cd675} 
+\index{Res::Resource@{Res::Resource}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily std\+::ostream \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&}]{res }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+вывести в выходной поток экземпляр ресурса, при этом выводит в порядке\+: название, потребление, производство, цена 
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & -\/ выходной поток \\
+\hline
+{\em res} & -\/ ресурс, котороый будет выводится \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+выходной поток для возможности вызывать цепочки вывода 
+\end{DoxyReturn}
+\Hypertarget{classRes_1_1Resource_a8f5eb631979c0298db657428da0e5e6d}\label{classRes_1_1Resource_a8f5eb631979c0298db657428da0e5e6d} 
+\index{Res::Resource@{Res::Resource}!operator$>$$>$@{operator$>$$>$}}
+\index{operator$>$$>$@{operator$>$$>$}!Res::Resource@{Res::Resource}}
+\doxysubsubsection{\texorpdfstring{operator$>$$>$}{operator>>}}
+{\footnotesize\ttfamily std\+::istream \& operator$>$$>$ (\begin{DoxyParamCaption}\item[{std\+::istream \&}]{in,  }\item[{\mbox{\hyperlink{classRes_1_1Resource}{Resource}} \&}]{res }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+присвоить поля экземпляру ресурса с помощью ввода из входного потока, ввод происходит в порядке\+: название, потребление, производство, цена если ввод неккоректен то входной поток устанавливается в некорректное состояние 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & -\/ входной поток \\
+\hline
+{\em res} & -\/ ресурс, в который будет происходить запись, старые данные в таком случае будут потеряны \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+входной поток для возможности вызвать цепочки ввода 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+lib/res/include/res.\+hpp\item 
+lib/res/src/res.\+cpp\end{DoxyCompactItemize}

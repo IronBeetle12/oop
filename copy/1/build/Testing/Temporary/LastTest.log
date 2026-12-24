@@ -1,0 +1,43 @@
+Start testing: Nov 12 12:45 MSK
+----------------------------------------------------------
+1/2 Testing: Resource class testing
+1/2 Test: Resource class testing
+Command: "/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests/tests" "Resource class testing"
+Directory: /home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests
+"Resource class testing" start time: Nov 12 12:45 MSK
+Output:
+----------------------------------------------------------
+Filters: "Resource class testing"
+Randomness seeded to: 216681658
+===============================================================================
+All tests passed (105 assertions in 1 test case)
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Resource class testing" end time: Nov 12 12:45 MSK
+"Resource class testing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: Resource table class testing
+2/2 Test: Resource table class testing
+Command: "/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests/tests" "Resource table class testing"
+Directory: /home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests
+"Resource table class testing" start time: Nov 12 12:45 MSK
+Output:
+----------------------------------------------------------
+Filters: "Resource table class testing"
+Randomness seeded to: 3792646361
+===============================================================================
+All tests passed (96 assertions in 1 test case)
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Resource table class testing" end time: Nov 12 12:45 MSK
+"Resource table class testing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 12 12:45 MSK

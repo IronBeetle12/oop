@@ -1,0 +1,1 @@
+/usr/bin/c++ -g --coverage -Wl,--dependency-file=CMakeFiles/tests.dir/link.d CMakeFiles/tests.dir/simple_class_test.cpp.o CMakeFiles/tests.dir/complex_class_test.cpp.o -o tests  ../lib/res/libres_lib.a ../lib/table/libtable_lib.a /usr/lib/libCatch2Main.a ../lib/res/libres_lib.a /usr/lib/libCatch2.a

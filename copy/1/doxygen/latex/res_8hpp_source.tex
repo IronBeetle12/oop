@@ -1,0 +1,59 @@
+\doxysection{res.\+hpp}
+\hypertarget{res_8hpp_source}{}\label{res_8hpp_source}\index{lib/res/include/res.hpp@{lib/res/include/res.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ RES\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ RES\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <istream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <ostream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }Res\ \{}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keyword}{using\ }uint\ =\ \textcolor{keywordtype}{unsigned}\ int;}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classRes_1_1Resource}{Resource}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ std::ostream\ \&output(std::ostream\ \&out)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ std::istream\ \&input(std::istream\ \&in);}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ validate(\textcolor{keywordtype}{double}\ value,\ \textcolor{keyword}{const}\ std::string\&\ paramName);}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::string\ \&validate(\textcolor{keyword}{const}\ std::string\ \&value,\ \textcolor{keyword}{const}\ std::string\ \&paramName);}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ name\ \{\};\ }
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ demand\ =\ 0;\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ prod\ =\ 0;\ }
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ price\ =\ 0;\ }
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource_ae4ad1ae7f59a66d3ea604b664d3e5505}{Resource}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource_ae4ad1ae7f59a66d3ea604b664d3e5505}{Resource}}(\textcolor{keyword}{const}\ std::string\ \&newName,\ \textcolor{keywordtype}{double}\ newDem,\ \textcolor{keywordtype}{double}\ newProd,\ \textcolor{keywordtype}{double}\ newPrice);}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource_ae4ad1ae7f59a66d3ea604b664d3e5505}{Resource}}(std::string\ \&\&newName,\ \textcolor{keywordtype}{double}\ newDem,\ \textcolor{keywordtype}{double}\ newProd,\ \textcolor{keywordtype}{double}\ newPrice);\ }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource_ae4ad1ae7f59a66d3ea604b664d3e5505}{Resource}}(\textcolor{keyword}{const}\ std::string\ \&newName,\ \textcolor{keywordtype}{double}\ newPrice);\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource_ae4ad1ae7f59a66d3ea604b664d3e5505}{Resource}}(std::string\ \&\&newName,\ \textcolor{keywordtype}{double}\ newPrice);}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classRes_1_1Resource_a6939c37c78313b72c458a9ea79e1d4bc}{getName}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ name;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classRes_1_1Resource_a0ffbe77e6f73000e5d5948af2c014c1e}{getDem}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ demand;}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classRes_1_1Resource_a28b869ca634c9f8692b26091e33c92cc}{getProd}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ prod;}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classRes_1_1Resource_a84a96080d5b7f496f4fd8a191b9f6224}{getPrice}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ price;}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRes_1_1Resource_a1daa6ce8be727c0039cb29e9c728a75f}{setName}}(\textcolor{keyword}{const}\ std::string\ \&newName);}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRes_1_1Resource_a1daa6ce8be727c0039cb29e9c728a75f}{setName}}(std::string\ \&\&newName);}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRes_1_1Resource_a80dd24b7c0b5cd2f5a7b5f1c851911a8}{setDem}}(\textcolor{keywordtype}{double}\ newDem);}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRes_1_1Resource_ac39e8c828b42a0530a860de6990ad3e9}{setProd}}(\textcolor{keywordtype}{double}\ newProd);}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRes_1_1Resource_ac05f63d7f6283e25d90eaa50328bb852}{setPrice}}(\textcolor{keywordtype}{double}\ newPrice);}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource}{Resource}}\ \mbox{\hyperlink{classRes_1_1Resource_a80ffa918cb97e16d6009b86f3e488f5f}{operator\ +\ }}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classRes_1_1Resource}{Resource}}\ \&o)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ std::strong\_ordering\ \mbox{\hyperlink{classRes_1_1Resource_ae20ce12e48ad47b608310e4871f797b2}{operator\ <=>\ }}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classRes_1_1Resource}{Resource}}\ \&o)\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept};\ }
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource}{Resource}}\&\ \mbox{\hyperlink{classRes_1_1Resource_a57913f1099c287179e92e38a1772a80d}{operator\ *=\ }}(uint\ amount);}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource}{Resource}}\ \mbox{\hyperlink{classRes_1_1Resource_ae39820476cbfc35cd86bffed1fa0cdfe}{operator\ *\ }}(uint\ amount)\ \textcolor{keyword}{const};\ }
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{friend}\ std::ostream\&\ \mbox{\hyperlink{classRes_1_1Resource_a24b6ec05e364c23c93d92163e59cd675}{operator\ <<\ }}(std::ostream\ \&out,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classRes_1_1Resource}{Resource}}\ \&res);}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{friend}\ std::istream\&\ \mbox{\hyperlink{classRes_1_1Resource_a8f5eb631979c0298db657428da0e5e6d}{operator\ >>\ }}(std::istream\ \&in,\ \mbox{\hyperlink{classRes_1_1Resource}{Resource}}\ \&res);}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classRes_1_1Resource_a8bf92dfc27db34b74fb2ecd7feb227a0}{getWeekProfit}}()\ const\ noexcept;}
+\DoxyCodeLine{00225\ \ \ \ \ \};}
+\DoxyCodeLine{00226\ \}}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

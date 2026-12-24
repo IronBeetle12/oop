@@ -1,0 +1,56 @@
+\doxysection{table\+Res.\+hpp}
+\hypertarget{tableRes_8hpp_source}{}\label{tableRes_8hpp_source}\index{lib/table/include/tableRes.hpp@{lib/table/include/tableRes.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ TABLE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ TABLE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <istream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <ostream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sys/types.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}res.hpp"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }Table\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTable_1_1ResTable}{ResTable}}\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{classTable_1_1ResTable_a101041e66f41e04933b5281025f74deb}{TableStatus}}\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Full,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Empty,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Part}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<Res::Resource>\ table;\ }
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ uint\ cap\ =\ 4;\ }
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<Res::Resource>::iterator\ findPos(\textcolor{keyword}{const}\ std::string\ \&name)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<Res::Resource>::const\_iterator\ findPos(\textcolor{keyword}{const}\ std::string\ \&name)\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ std::ostream\ \&output(std::ostream\ \&out)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ std::istream\ \&input(std::istream\ \&in);}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTable_1_1ResTable_a81481bda4c9b915861cc12b011334ea9}{ResTable}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTable_1_1ResTable_a81481bda4c9b915861cc12b011334ea9}{ResTable}}(\textcolor{keyword}{const}\ std::vector<Res::Resource>\ \&newResources,\ uint\ newCap);}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTable_1_1ResTable_a81481bda4c9b915861cc12b011334ea9}{ResTable}}(std::vector<Res::Resource>\ \&\&newResources,\ uint\ newCap);}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<Res::Resource>\&\ \mbox{\hyperlink{classTable_1_1ResTable_afbe179f00bd7236041ab5bce23e9514b}{getTable}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ table;}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ uint\ \mbox{\hyperlink{classTable_1_1ResTable_ac63bde586ea7d9ba3bd7fddc388e658e}{getCap}}()\ const\ noexcept\ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ cap;}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ }
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTable_1_1ResTable}{ResTable}}\&\ \mbox{\hyperlink{classTable_1_1ResTable_a57d43f28d8e3eb0dc8012c873c2b517b}{operator\ +=\ }}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classRes_1_1Resource}{Res::Resource}}\ \&o);}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classRes_1_1Resource}{Res::Resource}}\&\ \mbox{\hyperlink{classTable_1_1ResTable_a09a35f5e3af110cb10e3a323db389254}{operator\ []\ }}(\textcolor{keyword}{const}\ std::string\ \&name);}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classRes_1_1Resource}{Res::Resource}}\&\ \mbox{\hyperlink{classTable_1_1ResTable_a09a35f5e3af110cb10e3a323db389254}{operator\ []\ }}(\textcolor{keyword}{const}\ std::string\ \&name)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTable_1_1ResTable}{ResTable}}\ \mbox{\hyperlink{classTable_1_1ResTable_ada71a2bba50fb94e4af8e2943c9d5fad}{operator\ *\ }}(uint\ amount)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTable_1_1ResTable_a101041e66f41e04933b5281025f74deb}{TableStatus}}\ \mbox{\hyperlink{classTable_1_1ResTable_ac14dfd79e4f7c80351b67cb94f8e3b7e}{status}}()\ const\ noexcept;}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTable_1_1ResTable_a11c37a7be909b12070baa26c51664801}{delRes}}(const\ std::\textcolor{keywordtype}{string}\ \&name);}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classTable_1_1ResTable_a86276628a00604b6bb943446a3d3f3bb}{getTotalProfit}}()\ const\ noexcept;}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTable_1_1ResTable_a012c8a8dfd8cdacab806d08b95d3ed11}{resRename}}(const\ std::\textcolor{keywordtype}{string}\ \&oldName,\ const\ std::\textcolor{keywordtype}{string}\ \&newName);}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ friend\ std::ostream\&\ operator\ <<\ (std::ostream\ \&out,\ const\ \mbox{\hyperlink{classTable_1_1ResTable}{ResTable}}\ \&resTable);}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ friend\ std::istream\&\ operator\ >>\ (std::istream\ \&in,\ \mbox{\hyperlink{classTable_1_1ResTable}{ResTable}}\ \&resTable);}
+\DoxyCodeLine{00183\ \ \ \ \ \};}
+\DoxyCodeLine{00184\ \}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

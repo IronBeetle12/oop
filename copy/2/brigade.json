@@ -1,0 +1,100 @@
+{
+    "foremanId": 1,
+    "employees": [
+        {
+            "type": "Foreman",
+            "id": 1,
+            "name": "Sergey (Foreman)",
+            "age": 48,
+            "value": 0.0
+        },
+        {
+            "type": "Master",
+            "id": 2,
+            "name": "Alexey (Master)",
+            "age": 36,
+            "value": 2.0
+        },
+        {
+            "type": "Master",
+            "id": 3,
+            "name": "Elena (Master)",
+            "age": 32,
+            "value": 1.5
+        },
+        {
+            "type": "Worker",
+            "id": 4,
+            "name": "Ivan",
+            "age": 25,
+            "value": 8.0
+        },
+        {
+            "type": "Worker",
+            "id": 5,
+            "name": "Dmitry",
+            "age": 27,
+            "value": 6.0
+        },
+        {
+            "type": "Worker",
+            "id": 6,
+            "name": "Maxim",
+            "age": 23,
+            "value": 4.0
+        },
+        {
+            "type": "Worker",
+            "id": 7,
+            "name": "Oleg",
+            "age": 29,
+            "value": 5.0
+        },
+        {
+            "type": "Worker",
+            "id": 8,
+            "name": "Nikolay (Reserve)",
+            "age": 31,
+            "value": 7.0
+        }
+    ],
+    "relations": [
+        {
+            "a": 4,
+            "b": 5,
+            "type": "friend"
+        },
+        {
+            "a": 4,
+            "b": 6,
+            "type": "friend"
+        },
+        {
+            "a": 5,
+            "b": 6,
+            "type": "friend"
+        },
+        {
+            "a": 6,
+            "b": 7,
+            "type": "enemy"
+        },
+        {
+            "a": 2,
+            "b": 3,
+            "type": "enemy"
+        }
+    ],
+    "workSites": [
+        {
+            "id": 1,
+            "volume": 120.0,
+            "employeeIds": [2, 4, 5, 6, 7]
+        },
+        {
+            "id": 2,
+            "volume": 15.0,
+            "employeeIds": [1, 3]
+        }
+    ]
+}

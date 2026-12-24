@@ -1,0 +1,16 @@
+CompileFlags:
+  Add:
+    - -std=c++23
+    - -Wall
+    - -Wextra
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/domain/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/domain/employees/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/domain/employees/contributions/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/serialization/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/serialization/dto
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/serialization/mappers/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/services/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/services/strategy/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/presenter/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/view/include
+    - -I/home/wirth/programs/cpp/labs/bdz/oop2026/2/lib/model/include

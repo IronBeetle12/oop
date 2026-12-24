@@ -1,0 +1,5 @@
+add_test( [==[Resource class testing]==] /home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests/tests [==[Resource class testing]==]  )
+set_tests_properties( [==[Resource class testing]==] PROPERTIES WORKING_DIRECTORY /home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests)
+add_test( [==[Resource table class testing]==] /home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests/tests [==[Resource table class testing]==]  )
+set_tests_properties( [==[Resource table class testing]==] PROPERTIES WORKING_DIRECTORY /home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests)
+set( tests_TESTS [==[Resource class testing]==] [==[Resource table class testing]==])

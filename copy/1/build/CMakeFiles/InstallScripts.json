@@ -1,0 +1,12 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/lib/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/lib/res/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/lib/table/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/app/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/1/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

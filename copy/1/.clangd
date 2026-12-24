@@ -1,0 +1,5 @@
+CompileFlags:
+  Add: [-std=c++20, 
+  -I/home/wirth/programs/cpp/labs/bdz/oop2026/1/lib/table/include, 
+  -I/home/wirth/programs/cpp/labs/bdz/oop2026/1/lib/res/include,
+  -I/home/wirth/programs/cpp/labs/bdz/oop2026/1/app/include]

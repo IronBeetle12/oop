@@ -1,0 +1,1 @@
+/usr/bin/c++ -g --coverage -Wl,--dependency-file=CMakeFiles/app.dir/link.d CMakeFiles/app.dir/src/main.cpp.o CMakeFiles/app.dir/src/menu.cpp.o -o app  ../lib/table/libtable_lib.a ../lib/res/libres_lib.a

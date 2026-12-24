@@ -1,0 +1,339 @@
+\doxysection{Table\+::Res\+Table Class Reference}
+\hypertarget{classTable_1_1ResTable}{}\label{classTable_1_1ResTable}\index{Table::ResTable@{Table::ResTable}}
+
+
+класс представляющий таблицу ресурсов -\/ множество ресурсов, хранимые при помощи упорядоченной по наименованию ресурса таблицы, поскольку поля представлены или базовыми типами или типами со своими конструкторами, то соблюдается правило 0.  
+
+
+
+
+{\ttfamily \#include $<$table\+Res.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classTable_1_1ResTable_a101041e66f41e04933b5281025f74deb}\label{classTable_1_1ResTable_a101041e66f41e04933b5281025f74deb} 
+enum class \mbox{\hyperlink{classTable_1_1ResTable_a101041e66f41e04933b5281025f74deb}{Table\+Status}} \{ {\bfseries Full}
+, {\bfseries Empty}
+, {\bfseries Part}
+ \}
+\begin{DoxyCompactList}\small\item\em статусы состояния таблицы, соответственно\+: полностью заполнена пуста частично заполнена \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classTable_1_1ResTable_a81481bda4c9b915861cc12b011334ea9}\label{classTable_1_1ResTable_a81481bda4c9b915861cc12b011334ea9} 
+{\bfseries Res\+Table} ()=default
+\begin{DoxyCompactList}\small\item\em создает таблицу ресурсов с значениями по дефолту, а именно с пустой таблицей и емкостью равной 4 \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classTable_1_1ResTable_a690cb782fe4da34bb959faaf775a6931}{Res\+Table}} (const std\+::vector$<$ \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} $>$ \&new\+Resources, uint new\+Cap)
+\begin{DoxyCompactList}\small\item\em создать таблицу путем инициализации таблицы ресурсов другой таблицей ресурсов, аналогично с емкостью, при этом размер передаваемой таблицы должен быть не больше чем передаваемая емкость; кроме того поддерживаются следующие свойства\+: \end{DoxyCompactList}\item 
+\Hypertarget{classTable_1_1ResTable_a91a9f5386772c60b73539197a3707b61}\label{classTable_1_1ResTable_a91a9f5386772c60b73539197a3707b61} 
+{\bfseries Res\+Table} (std\+::vector$<$ \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} $>$ \&\&new\+Resources, uint new\+Cap)
+\item 
+const std\+::vector$<$ \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} $>$ \& \mbox{\hyperlink{classTable_1_1ResTable_afbe179f00bd7236041ab5bce23e9514b}{get\+Table}} () const noexcept
+\begin{DoxyCompactList}\small\item\em получить таблицу ресурсов, не имея возможность изменить ее \end{DoxyCompactList}\item 
+uint \mbox{\hyperlink{classTable_1_1ResTable_ac63bde586ea7d9ba3bd7fddc388e658e}{get\+Cap}} () const noexcept
+\begin{DoxyCompactList}\small\item\em получить текущее значение доступного размера таблицы(емкости) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} \& \mbox{\hyperlink{classTable_1_1ResTable_a57d43f28d8e3eb0dc8012c873c2b517b}{operator+=}} (const \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} \&o)
+\begin{DoxyCompactList}\small\item\em добавить новый ресурс в текущую таблицу ресурсов, если хватает места в таблице, то есть размер таблицы \texorpdfstring{$<$}{<} емкость \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} \& \mbox{\hyperlink{classTable_1_1ResTable_a09a35f5e3af110cb10e3a323db389254}{operator\mbox{[}$\,$\mbox{]}}} (const std\+::string \&name)
+\begin{DoxyCompactList}\small\item\em получить ресурс по его наименованию, если он есть в таблице реализация для случая изменяего и неизменяемого ресурса \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} \& \mbox{\hyperlink{classTable_1_1ResTable_afe6c7efdb46e2c54ce0caf3b56eb2324}{operator\mbox{[}$\,$\mbox{]}}} (const std\+::string \&name) const
+\begin{DoxyCompactList}\small\item\em получить ресурс по его наименованию, если он есть в таблице реализация для случая изменяего и неизменяемого ресурса \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} \mbox{\hyperlink{classTable_1_1ResTable_ada71a2bba50fb94e4af8e2943c9d5fad}{operator\texorpdfstring{$\ast$}{*}}} (uint amount) const
+\begin{DoxyCompactList}\small\item\em увеличить оборот всех ресурсов в заданное количество раз \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classTable_1_1ResTable_a101041e66f41e04933b5281025f74deb}{Table\+Status}} \mbox{\hyperlink{classTable_1_1ResTable_ac14dfd79e4f7c80351b67cb94f8e3b7e}{status}} () const noexcept
+\begin{DoxyCompactList}\small\item\em определить статус заполненности таблицы \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTable_1_1ResTable_a11c37a7be909b12070baa26c51664801}{del\+Res}} (const std\+::string \&name)
+\begin{DoxyCompactList}\small\item\em удалить ресурс с заданным наименованием из таблицы, если такой элемент существует \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classTable_1_1ResTable_a86276628a00604b6bb943446a3d3f3bb}{get\+Total\+Profit}} () const noexcept
+\begin{DoxyCompactList}\small\item\em вычислить общую прибыльность по всем ресурсам \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTable_1_1ResTable_a012c8a8dfd8cdacab806d08b95d3ed11}{res\+Rename}} (const std\+::string \&old\+Name, const std\+::string \&new\+Name)
+\begin{DoxyCompactList}\small\item\em переименовать ресурс с заданным названием на новое, при этом наименования должны отличаться, и элемент с заданным названием должен существовать \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+std\+::ostream \& \mbox{\hyperlink{classTable_1_1ResTable_aa6154a10c1ee94ae4c0647113362d8c3}{operator$<$$<$}} (std\+::ostream \&out, const \mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} \&res\+Table)
+\begin{DoxyCompactList}\small\item\em вывести таблицу в выходной поток \end{DoxyCompactList}\item 
+std\+::istream \& \mbox{\hyperlink{classTable_1_1ResTable_a88c8c437dd3dcf44e3c7e5072ce92f69}{operator$>$$>$}} (std\+::istream \&in, \mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} \&res\+Table)
+\begin{DoxyCompactList}\small\item\em ввести данные для таблицы из входного потока \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+класс представляющий таблицу ресурсов -\/ множество ресурсов, хранимые при помощи упорядоченной по наименованию ресурса таблицы, поскольку поля представлены или базовыми типами или типами со своими конструкторами, то соблюдается правило 0. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classTable_1_1ResTable_a690cb782fe4da34bb959faaf775a6931}\label{classTable_1_1ResTable_a690cb782fe4da34bb959faaf775a6931} 
+\index{Table::ResTable@{Table::ResTable}!ResTable@{ResTable}}
+\index{ResTable@{ResTable}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{ResTable()}{ResTable()}}
+{\footnotesize\ttfamily Table\+::\+Res\+Table\+::\+Res\+Table (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} $>$ \&}]{new\+Resources,  }\item[{uint}]{new\+Cap }\end{DoxyParamCaption})}
+
+
+
+создать таблицу путем инициализации таблицы ресурсов другой таблицей ресурсов, аналогично с емкостью, при этом размер передаваемой таблицы должен быть не больше чем передаваемая емкость; кроме того поддерживаются следующие свойства\+: 
+
+
+\begin{DoxyEnumerate}
+\item элементы таблицы упорядочены по наименованию
+\item не допускаются наличие одинаковых ресурсов ниже прототипы копирующего(для lvalue объектов) и перемещающего конструктора(для rvalue объектов) 
+\begin{DoxyParams}{Parameters}
+{\em resources} & -\/ таблица ресурсов, которой будет инициализирована таблица ресурсов \\
+\hline
+{\em cap} & -\/ передаваемая емкость таблицы \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::length\+\_\+error} & если размер передаваемой таблицы больше чем передаваемая емкость \\
+\hline
+{\em std\+::bad\+\_\+alloc} & \\
+\hline
+\end{DoxyExceptions}
+
+\end{DoxyEnumerate}
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTable_1_1ResTable_a11c37a7be909b12070baa26c51664801}\label{classTable_1_1ResTable_a11c37a7be909b12070baa26c51664801} 
+\index{Table::ResTable@{Table::ResTable}!delRes@{delRes}}
+\index{delRes@{delRes}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{delRes()}{delRes()}}
+{\footnotesize\ttfamily void Table\+::\+Res\+Table\+::del\+Res (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name }\end{DoxyParamCaption})}
+
+
+
+удалить ресурс с заданным наименованием из таблицы, если такой элемент существует 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & -\/ наименование удаляемого ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::out\+\_\+of\+\_\+range} & если элемента с таким именнем нет в таблицы \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTable_1_1ResTable_ac63bde586ea7d9ba3bd7fddc388e658e}\label{classTable_1_1ResTable_ac63bde586ea7d9ba3bd7fddc388e658e} 
+\index{Table::ResTable@{Table::ResTable}!getCap@{getCap}}
+\index{getCap@{getCap}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{getCap()}{getCap()}}
+{\footnotesize\ttfamily uint Table\+::\+Res\+Table\+::get\+Cap (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+получить текущее значение доступного размера таблицы(емкости) 
+
+\begin{DoxyReturn}{Returns}
+емкость таблицы 
+\end{DoxyReturn}
+\Hypertarget{classTable_1_1ResTable_afbe179f00bd7236041ab5bce23e9514b}\label{classTable_1_1ResTable_afbe179f00bd7236041ab5bce23e9514b} 
+\index{Table::ResTable@{Table::ResTable}!getTable@{getTable}}
+\index{getTable@{getTable}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{getTable()}{getTable()}}
+{\footnotesize\ttfamily const std\+::vector$<$ \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} $>$ \& Table\+::\+Res\+Table\+::get\+Table (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+получить таблицу ресурсов, не имея возможность изменить ее 
+
+\begin{DoxyReturn}{Returns}
+текущая таблица ресурсов 
+\end{DoxyReturn}
+\Hypertarget{classTable_1_1ResTable_a86276628a00604b6bb943446a3d3f3bb}\label{classTable_1_1ResTable_a86276628a00604b6bb943446a3d3f3bb} 
+\index{Table::ResTable@{Table::ResTable}!getTotalProfit@{getTotalProfit}}
+\index{getTotalProfit@{getTotalProfit}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{getTotalProfit()}{getTotalProfit()}}
+{\footnotesize\ttfamily double Table\+::\+Res\+Table\+::get\+Total\+Profit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+вычислить общую прибыльность по всем ресурсам 
+
+\begin{DoxyReturn}{Returns}
+общую прибыльность 
+\end{DoxyReturn}
+\Hypertarget{classTable_1_1ResTable_ada71a2bba50fb94e4af8e2943c9d5fad}\label{classTable_1_1ResTable_ada71a2bba50fb94e4af8e2943c9d5fad} 
+\index{Table::ResTable@{Table::ResTable}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} Table\+::\+Res\+Table\+::operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{uint}]{amount }\end{DoxyParamCaption}) const}
+
+
+
+увеличить оборот всех ресурсов в заданное количество раз 
+
+
+\begin{DoxyParams}{Parameters}
+{\em amount} & -\/ количественное значение, в которое увеличивается оборот ресурсов таблицы \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+таблица с новыми показаниями оборотов ресурсов, хранящихся в ней 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::bad\+\_\+alloc} & если не получится выделить память для создания новой таблицы \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTable_1_1ResTable_a57d43f28d8e3eb0dc8012c873c2b517b}\label{classTable_1_1ResTable_a57d43f28d8e3eb0dc8012c873c2b517b} 
+\index{Table::ResTable@{Table::ResTable}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} \& Table\+::\+Res\+Table\+::operator+= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} \&}]{o }\end{DoxyParamCaption})}
+
+
+
+добавить новый ресурс в текущую таблицу ресурсов, если хватает места в таблице, то есть размер таблицы \texorpdfstring{$<$}{<} емкость 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & -\/ добавляемый ресурс \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+измененная таблица с новым добавленным ресурсом 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::length\+\_\+error} & если размер таблицы равен емкости, нет места для вставки нового ресурса \\
+\hline
+{\em std\+::bad\+\_\+alloc} & \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTable_1_1ResTable_a09a35f5e3af110cb10e3a323db389254}\label{classTable_1_1ResTable_a09a35f5e3af110cb10e3a323db389254} 
+\index{Table::ResTable@{Table::ResTable}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} \& Table\+::\+Res\+Table\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name }\end{DoxyParamCaption})}
+
+
+
+получить ресурс по его наименованию, если он есть в таблице реализация для случая изменяего и неизменяемого ресурса 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & -\/ название искомого ресурса \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+найденный ресурс (можно изменить) 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::out\+\_\+of\+\_\+range} & если такого ресурса нет \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTable_1_1ResTable_afe6c7efdb46e2c54ce0caf3b56eb2324}\label{classTable_1_1ResTable_afe6c7efdb46e2c54ce0caf3b56eb2324} 
+\index{Table::ResTable@{Table::ResTable}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{classRes_1_1Resource}{Res\+::\+Resource}} \& Table\+::\+Res\+Table\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name }\end{DoxyParamCaption}) const}
+
+
+
+получить ресурс по его наименованию, если он есть в таблице реализация для случая изменяего и неизменяемого ресурса 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & -\/ название искомого ресурса \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+найденный ресурс (нельзя изменить) 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::out\+\_\+of\+\_\+range} & если такого ресурса нет \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTable_1_1ResTable_a012c8a8dfd8cdacab806d08b95d3ed11}\label{classTable_1_1ResTable_a012c8a8dfd8cdacab806d08b95d3ed11} 
+\index{Table::ResTable@{Table::ResTable}!resRename@{resRename}}
+\index{resRename@{resRename}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{resRename()}{resRename()}}
+{\footnotesize\ttfamily void Table\+::\+Res\+Table\+::res\+Rename (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{old\+Name,  }\item[{const std\+::string \&}]{new\+Name }\end{DoxyParamCaption})}
+
+
+
+переименовать ресурс с заданным названием на новое, при этом наименования должны отличаться, и элемент с заданным названием должен существовать 
+
+
+\begin{DoxyParams}{Parameters}
+{\em old\+Name} & -\/ старое наименование ресурса \\
+\hline
+{\em new\+Name} & -\/ новое наименование ресурса \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::out\+\_\+of\+\_\+range} & если элемент с таким наименованием(которое надо переименовать) не найден \\
+\hline
+{\em std\+::invalid\+\_\+argument} & если старое и новое название совпадают или элемент с новым именем уже есть в таблице, или передана некорректное значение для наименования, а именно пустая строка \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTable_1_1ResTable_ac14dfd79e4f7c80351b67cb94f8e3b7e}\label{classTable_1_1ResTable_ac14dfd79e4f7c80351b67cb94f8e3b7e} 
+\index{Table::ResTable@{Table::ResTable}!status@{status}}
+\index{status@{status}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{status()}{status()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classTable_1_1ResTable_a101041e66f41e04933b5281025f74deb}{Res\+Table\+::\+Table\+Status}} Table\+::\+Res\+Table\+::status (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+
+
+определить статус заполненности таблицы 
+
+\begin{DoxyReturn}{Returns}
+статус заполненности (полностью заполнена, частично заполнена, пуста) 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std\+::bad\+\_\+alloc} & \\
+\hline
+\end{DoxyExceptions}
+
+
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{classTable_1_1ResTable_aa6154a10c1ee94ae4c0647113362d8c3}\label{classTable_1_1ResTable_aa6154a10c1ee94ae4c0647113362d8c3} 
+\index{Table::ResTable@{Table::ResTable}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily std\+::ostream \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{out,  }\item[{const \mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} \&}]{res\+Table }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+вывести таблицу в выходной поток 
+
+
+\begin{DoxyParams}{Parameters}
+{\em out} & -\/ выходной поток \\
+\hline
+{\em res\+Table} & -\/ таблица, которую надо вывести \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+выходной поток (для возомжности вызывать цепочки вывода) 
+\end{DoxyReturn}
+\Hypertarget{classTable_1_1ResTable_a88c8c437dd3dcf44e3c7e5072ce92f69}\label{classTable_1_1ResTable_a88c8c437dd3dcf44e3c7e5072ce92f69} 
+\index{Table::ResTable@{Table::ResTable}!operator$>$$>$@{operator$>$$>$}}
+\index{operator$>$$>$@{operator$>$$>$}!Table::ResTable@{Table::ResTable}}
+\doxysubsubsection{\texorpdfstring{operator$>$$>$}{operator>>}}
+{\footnotesize\ttfamily std\+::istream \& operator$>$$>$ (\begin{DoxyParamCaption}\item[{std\+::istream \&}]{in,  }\item[{\mbox{\hyperlink{classTable_1_1ResTable}{Res\+Table}} \&}]{res\+Table }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+ввести данные для таблицы из входного потока 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & -\/ входной поток \\
+\hline
+{\em res\+Table} & -\/ таблица, в которую производится ввод значений(ресурсов) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+входной поток (для возможности вызывать цепочки ввода) 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+lib/table/include/table\+Res.\+hpp\item 
+lib/table/src/table\+Res.\+cpp\end{DoxyCompactItemize}

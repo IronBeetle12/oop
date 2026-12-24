@@ -1,0 +1,3 @@
+Resource class testing 1 0.00830087
+Resource table class testing 1 0.013109
+---
