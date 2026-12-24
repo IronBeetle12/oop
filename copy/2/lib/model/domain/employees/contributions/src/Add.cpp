@@ -10,3 +10,7 @@ Add::Add(int additive) : additive_(additive) {
 double Add::apply(double base) const {
     return base + static_cast<double>(additive_);
 }
+
+int Add::getPriority() const {
+    return 1;
+}

@@ -120,15 +120,7 @@ void MainPresenter::simulateDay() {
 
 void MainPresenter::changeEmployeeQuality(std::size_t empId, double newQuality) {
     try {
-        IEmployee* emp = const_cast<Brigade&>(model_.getBrigade()).getEmployees().find(empId);
-        if (!emp) {
-            throw std::out_of_range("Employee #" + std::to_string(empId) + " not found");
-        }
-        auto* qualityEmp = dynamic_cast<IQuality*>(emp);
-        if (!qualityEmp) {
-            throw std::logic_error("Quality cannot be modified for this employee type");
-        }
-        qualityEmp->setQuality(newQuality);
+        model_.employees().setQuality(empId, newQuality);
         view_.showMessage("Quality updated for employee #" + std::to_string(empId));
     } catch (const std::exception& ex) {
         view_.showError(ex.what());

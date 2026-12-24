@@ -18,4 +18,5 @@ public:
     Worker(std::size_t id, std::string name, int age, int additive);
     double getQuality() const override;
     void setQuality(double value) override;
+    const IContribution& getContribution() const override;
 };

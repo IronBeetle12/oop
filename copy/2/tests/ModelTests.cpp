@@ -275,84 +275,105 @@ TEST_CASE("Output calculation, penalties, foreman effect and report strategies",
 
     // Site 2: 1 worker (5) * no master = 5.0
     model.workSites().assignEmployee(6, s2);
+
     REQUIRE_THAT(model.calculateSiteOutput(s1), WithinRel(30.0));
     REQUIRE_THAT(model.calculateSiteOutput(s2), WithinRel(5.0));
     REQUIRE_THAT(model.calculateReport("total_output"), WithinRel(35.0));
     REQUIRE(model.reports().names().size() == 3);
+
     // Problem site: s1 takes ceil(100/30)=4 days, s2 takes ceil(300/5)=60 days -> s2 is worst
     REQUIRE(model.findProblemSite() == s2);
-    REQUIRE_THAT(model.calculateReport("problem_site"), WithinRel(static_cast(s2)));
+    REQUIRE_THAT(model.calculateReport("problem_site"), WithinRel(static_cast<double>(s2)));
     REQUIRE_FALSE(model.areAllTasksCompleted());
     REQUIRE_THAT(model.calculateReport("all_tasks_completed"), WithinRel(0.0));
-    // Add friend triple (3, 4, 5) and enemy pair (3, 4) -> penalty = 2.0 on s1
+
+    // Add friend triple (3, 4, 5) and enemy pair (3, 4)
     model.relations().addFriend(3, 4);
     model.relations().addFriend(3, 5);
     model.relations().addFriend(4, 5);
-    model.relations().addEnemy(3, 4); // Note: replaces friend(3,4), so triple breaks, 1 enemy pair remains -> penalty = 1.0
+    model.relations().addEnemy(3, 4); // Replaces friend(3,4) -> 1 enemy pair remains -> penalty = 1.0
     REQUIRE_THAT(model.calculateSiteOutput(s1), WithinRel(29.0));
+
     // Restore triple (3, 4, 5) and add enemy (5, 6) - worker 6 is on s2, so no enemy pair on s1
-model.relations().addFriend(3, 4);
-model.relations().addEnemy(5, 6);
-REQUIRE_THAT(model.calculateSiteOutput(s1), WithinRel(29.0));
-// Assign Foreman to s1 -> penalties disappear -> back to 30.0
-model.workSites().assignEmployee(1, s1);
-REQUIRE_THAT(model.calculateSiteOutput(s1), WithinRel(30.0));
+    model.relations().addFriend(3, 4);
+    model.relations().addEnemy(5, 6);
+    REQUIRE_THAT(model.calculateSiteOutput(s1), WithinRel(29.0));
+
+    // Assign Foreman to s1 -> penalties disappear -> back to 30.0
+    model.workSites().assignEmployee(1, s1);
+    REQUIRE_THAT(model.calculateSiteOutput(s1), WithinRel(30.0));
 }
+
 TEST_CASE("Simulation service and StdRandomGenerator", "[simulation]") {
-StdRandomGenerator realRng;
-const std::size_t rVal = realRng.uniformSize(1, 5);
-REQUIRE(rVal >= 1);
-REQUIRE(rVal <= 5);
-const double dVal = realRng.uniformReal(1.0, 2.0);
-REQUIRE(dVal >= 1.0);
-REQUIRE(dVal <= 2.0);
-Model model = createTestModel();
-const std::size_t s1 = model.workSites().createWorkSite(10.0);
-model.employees().hire(std::make_unique(1, "W1", 25, 5));
-model.employees().hire(std::make_unique(2, "W2", 26, 5));
-model.workSites().assignEmployee(1, s1);
-model.workSites().assignEmployee(2, s1);
-// Output = 10.0, volume = 10.0 -> after 1 day site completes and random relation is added
-model.simulateDay();
-REQUIRE(model.areAllTasksCompleted());
-REQUIRE_FALSE(model.findProblemSite().has_value());
-REQUIRE(model.getRelReader().areFriends(1, 2));
+    StdRandomGenerator realRng;
+    const std::size_t rVal = realRng.uniformSize(1, 5);
+    REQUIRE(rVal >= 1);
+    REQUIRE(rVal <= 5);
+    const double dVal = realRng.uniformReal(1.0, 2.0);
+    REQUIRE(dVal >= 1.0);
+    REQUIRE(dVal <= 2.0);
+
+    Model model = createTestModel();
+    const std::size_t s1 = model.workSites().createWorkSite(10.0);
+
+    model.employees().hire(std::make_unique<Worker>(1, "W1", 25, 5));
+    model.employees().hire(std::make_unique<Worker>(2, "W2", 26, 5));
+    model.workSites().assignEmployee(1, s1);
+    model.workSites().assignEmployee(2, s1);
+
+    // Output = 10.0, volume = 10.0 -> after 1 day site completes and random relation is added
+    model.simulateDay();
+    REQUIRE(model.areAllTasksCompleted());
+    REQUIRE_FALSE(model.findProblemSite().has_value());
+    REQUIRE(model.getRelReader().areFriends(1, 2));
 }
+
 TEST_CASE("Serialization, mappers and error handling", "[serialization]") {
-const std::string validFile = "test_brigade_full.json";
-Model model = createTestModel();
-const std::size_t s1 = model.workSites().createWorkSite(150.0);
-model.employees().hire(std::make_unique(1, "Boss", 45));
-model.employees().hire(std::make_unique(2, "Master", 35, 2.0));
-model.employees().hire(std::make_unique(3, "W1", 24, 6));
-model.employees().hire(std::make_unique(4, "W2", 28, 4));
-model.workSites().assignEmployee(2, s1);
-model.workSites().assignEmployee(3, s1);
-model.workSites().assignEmployee(4, s1);
-model.relations().addFriend(3, 4);
-REQUIRE(model.save(validFile));
-Model loaded = createTestModel();
-REQUIRE(loaded.load(validFile));
-REQUIRE(loaded.getBrigade().getEmployeeCount() == 4);
-REQUIRE(loaded.getBrigade().isForeman(1));
-REQUIRE(loaded.getRelReader().areFriends(3, 4));
-REQUIRE_THAT(loaded.calculateSiteOutput(s1), WithinRel(20.0));
-// Invalid file paths & corrupted JSON
-REQUIRE_FALSE(loaded.load("non_existent_file_12345.json"));
-{
-std::ofstream badOut(validFile);
-badOut << "{ invalid json content !!!";
-}
-REQUIRE_FALSE(loaded.load(validFile));
-std::remove(validFile.c_str());
-// Direct MapperService edge cases
-MapperService ms;
-ms.registerMapper(std::make_unique());
-REQUIRE(ms.names().size() == 1);
-REQUIRE_THROWS_AS(ms.registerMapper(nullptr), std::invalid_argument);
-REQUIRE_THROWS_AS(ms.getMapper("UnknownType"), std::out_of_range);
-WorkerMapper wm;
-Master m(10, "M", 30, 2.0);
-REQUIRE_THROWS_AS(wm.toDTO(m), std::invalid_argument);
-REQUIRE_THROWS_AS(wm.fromDTO(EmployeeDTO{.type = "Master"}), std::invalid_argument);
+    const std::string validFile = "test_brigade_full.json";
+    Model model = createTestModel();
+
+    const std::size_t s1 = model.workSites().createWorkSite(150.0);
+    model.employees().hire(std::make_unique<Foreman>(1, "Boss", 45));
+    model.employees().hire(std::make_unique<Master>(2, "Master", 35, 2.0));
+    model.employees().hire(std::make_unique<Worker>(3, "W1", 24, 6));
+    model.employees().hire(std::make_unique<Worker>(4, "W2", 28, 4));
+
+    model.workSites().assignEmployee(2, s1);
+    model.workSites().assignEmployee(3, s1);
+    model.workSites().assignEmployee(4, s1);
+    model.relations().addFriend(3, 4);
+
+    REQUIRE(model.save(validFile));
+
+    Model loaded = createTestModel();
+    REQUIRE(loaded.load(validFile));
+    REQUIRE(loaded.getBrigade().getEmployeeCount() == 4);
+    REQUIRE(loaded.getBrigade().isForeman(1));
+    REQUIRE(loaded.getRelReader().areFriends(3, 4));
+    REQUIRE_THAT(loaded.calculateSiteOutput(s1), WithinRel(20.0));
+
+    // Invalid file paths & corrupted JSON
+    REQUIRE_FALSE(loaded.load("non_existent_file_12345.json"));
+
+    {
+        std::ofstream badOut(validFile);
+        badOut << "{ invalid json content !!!";
+    }
+    REQUIRE_FALSE(loaded.load(validFile));
+
+    std::remove(validFile.c_str());
+
+    // Direct MapperService edge cases
+    MapperService ms;
+    ms.registerMapper(std::make_unique<WorkerMapper>());
+    REQUIRE(ms.names().size() == 1);
+    REQUIRE_THROWS_AS(ms.registerMapper(nullptr), std::invalid_argument);
+    REQUIRE_THROWS_AS(ms.getMapper("UnknownType"), std::out_of_range);
+
+    WorkerMapper wm;
+    Master m(10, "M", 30, 2.0);
+    REQUIRE_THROWS_AS(wm.toDTO(m), std::invalid_argument);
+    EmployeeDTO wrongDto{};
+    wrongDto.type = "Master";
+    REQUIRE_THROWS_AS(wm.fromDTO(wrongDto), std::invalid_argument);
 }

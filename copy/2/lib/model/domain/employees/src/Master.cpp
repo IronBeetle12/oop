@@ -1,4 +1,5 @@
 #include "Master.h"
+#include "IContribution.h"
 #include "Multi.h"
 #include <utility>
 
@@ -12,4 +13,8 @@ double Master::getQuality() const {
 
 void Master::setQuality(double value) {
     contribution_ = std::make_unique<Multi>(value);
+}
+
+const IContribution& Master::getContribution() const {
+    return *contribution_;
 }

@@ -11,3 +11,7 @@ Multi::Multi(double multiplier) : multiplier_(multiplier) {
 double Multi::apply(double base) const {
     return base * multiplier_;
 }
+
+int Multi::getPriority() const {
+    return 2;
+}

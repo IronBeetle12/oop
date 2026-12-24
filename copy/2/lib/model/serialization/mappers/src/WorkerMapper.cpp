@@ -12,7 +12,7 @@ EmployeeDTO WorkerMapper::toDTO(const IEmployee& e) const {
     if (e.getType() != getType()) {
         throw std::invalid_argument("WorkerMapper received non-Worker employee");
     }
-    const auto& quality = dynamic_cast<const IQuality&>(e);
+    auto& quality = dynamic_cast<const IQuality&>(e);
     return EmployeeDTO{
         .type = e.getType(),
         .id = e.getId(),
@@ -24,7 +24,13 @@ EmployeeDTO WorkerMapper::toDTO(const IEmployee& e) const {
 
 std::unique_ptr<IEmployee> WorkerMapper::fromDTO(const EmployeeDTO& d) const {
     if (d.type != getType()) {
-        throw std::invalid_argument("WorkerMapper received invalid DTO type");
+        throw std::invalid_argument("invalid type");
     }
-    return std::make_unique<Worker>(d.id, d.name, d.age, static_cast<int>(std::lround(d.value)));
+    if (!std::isfinite(d.value)) {
+        throw std::invalid_argument("Invalid quality");
+    }
+    if (d.value < 1 || d.value > 10) {
+        throw std::out_of_range("Invalid quality range");
+    }
+    return std::make_unique<Worker>(d.id, d.name, d.age, static_cast<int>(d.value));
 }

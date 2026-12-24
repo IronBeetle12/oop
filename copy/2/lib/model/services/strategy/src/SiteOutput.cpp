@@ -10,35 +10,31 @@ double SiteOutputCalculator::calculate(const Brigade& brigade, const IRelReader&
     return totalOutput;
 }
 
-double SiteOutputCalculator::computeForSite(const Brigade& brigade, const WorkSite& site,
-                                            const IRelReader& relations) const {
-    double workersSum = 0.0;
-    double mastersMult = 1.0;
-
+double SiteOutputCalculator::computeForSite(const Brigade& brigade, const WorkSite& site, const IRelReader& relations) const {
+    std::vector<const IContribution*> contributions;
     for (std::size_t empId : site.getEmployeeIds()) {
         const IEmployee* emp = brigade.getEmployees().find(empId);
-        if (!emp) {
-            continue;
-        }
-        if (emp->getType() == "Worker") {
-            const auto& q = dynamic_cast<const IQuality&>(*emp);
-            workersSum += q.getQuality();
-        } else if (emp->getType() == "Master") {
-            const auto& q = dynamic_cast<const IQuality&>(*emp);
-            mastersMult *= q.getQuality();
+        if (const auto* quality = dynamic_cast<const IQuality*>(emp)) {
+            contributions.push_back(&quality->getContribution());
         }
     }
-
-    double output = workersSum * mastersMult;
-
+    std::sort(
+        contributions.begin(),
+        contributions.end(),
+        [](const IContribution* a,
+           const IContribution* b) {
+            return a->getPriority() < b->getPriority();
+        }
+    );
+    double output = 0.0;
+    for (const auto* contribution : contributions) {
+        output = contribution->apply(output);
+    }
     const std::size_t foremanId = brigade.getForemanId();
-    const bool hasForeman = (foremanId != 0 && site.hasEmployee(foremanId));
-
+    const bool hasForeman = foremanId != 0 && site.hasEmployee(foremanId);
     if (!hasForeman) {
-        const double penalties = enemyCounter_.countForSite(site, relations) +
-                                 friendCounter_.countForSite(site, relations);
-        output -= penalties;
+        output -= enemyCounter_.countForSite(site, relations);
+        output -= friendCounter_.countForSite(site, relations);
     }
-
     return std::max(0.0, output);
 }

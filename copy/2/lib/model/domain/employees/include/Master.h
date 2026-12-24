@@ -18,4 +18,5 @@ public:
     Master(std::size_t id, std::string name, int age, double mult);
     double getQuality() const override;
     void setQuality(double value) override;
+    const IContribution& getContribution() const override;
 };

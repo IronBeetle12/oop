@@ -67,4 +67,21 @@ public:
     auto begin() const { return data_.begin(); }
     /// @brief Возвращает константный итератор на конец контейнера.
     auto end() const { return data_.end(); }
+    /**
+     * @brief Заменяет элемент контейнера другим 
+     * элементом с таким же идентификатором.
+     * @param item - новый элемент
+     * @throws std::invalid_argument - пустой указатель.
+     * @throws std::out_of_range - элемент не найден.
+     */
+    void replace(std::unique_ptr<T> item) {
+        if (!item) {
+            throw std::invalid_argument("Null item");
+        }
+        auto it = data_.find(item->getId());
+        if (it == data_.end()) {
+            throw std::out_of_range("Item not found");
+        }
+        it->second = std::move(item);
+    }
 };

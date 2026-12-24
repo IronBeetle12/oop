@@ -1,0 +1,19 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/domain/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/domain/employees/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/domain/employees/contributions/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/serialization/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/serialization/mappers/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/services/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/model/services/strategy/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/presenter/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/lib/view/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/app/cmake_install.cmake",
+		"/home/wirth/programs/cpp/labs/bdz/oop2026/2/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

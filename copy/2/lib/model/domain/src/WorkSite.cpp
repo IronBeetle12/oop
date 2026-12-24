@@ -50,5 +50,5 @@ void WorkSite::applyProgress(double amount) {
 }
 
 bool WorkSite::isCompleted() const {
-    return volume_ <= 1e-9;
+    return volume_ == 0.0;
 }

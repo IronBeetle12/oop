@@ -1,0 +1,2 @@
+/usr/bin/ar qc libpresenter_lib.a CMakeFiles/presenter_lib.dir/src/MainPresenter.cpp.o
+/usr/bin/ranlib libpresenter_lib.a

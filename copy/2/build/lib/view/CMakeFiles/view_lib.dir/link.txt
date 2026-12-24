@@ -1,0 +1,2 @@
+/usr/bin/ar qc libview_lib.a CMakeFiles/view_lib.dir/src/ConsoleView.cpp.o
+/usr/bin/ranlib libview_lib.a

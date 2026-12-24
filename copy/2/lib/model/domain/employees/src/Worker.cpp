@@ -13,8 +13,15 @@ double Worker::getQuality() const {
 }
 
 void Worker::setQuality(double value) {
-    if (!std::isfinite(value) || std::floor(value) != value) {
-        throw std::invalid_argument("Worker quality must be an integer value");
+    if (!std::isfinite(value)) {
+        throw std::invalid_argument("Quality must be integer");
+    }
+    if (value < 1 || value > 10) {
+        throw std::out_of_range("Quality must be between 1 and 10");
     }
     contribution_ = std::make_unique<Add>(static_cast<int>(value));
+}
+
+const IContribution& Worker::getContribution() const {
+    return *contribution_;
 }
